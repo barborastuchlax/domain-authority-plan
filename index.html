@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Domain Authority & Organic Ranking Plan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --ink: #1a1f2b;
+    --ink-soft: #5a626f;
+    --line: #e8e8ea;
+    --line-strong: #c8cacd;
+    --accent: #1f3a34;
+    --accent-soft: #e8efe9;
+    --star: #b38a2a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 56px 32px 96px; }
+  header.masthead {
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 28px;
+    margin-bottom: 40px;
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  h1 {
+    font-size: 34px;
+    line-height: 1.15;
+    margin: 10px 0 6px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .subtitle { color: var(--ink-soft); font-size: 17px; margin: 0; }
+  h2 {
+    font-size: 24px;
+    margin: 48px 0 14px;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+  }
+  h3 { font-size: 17px; margin: 0 0 6px; font-weight: 700; }
+  h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    margin: 18px 0 8px;
+    font-weight: 600;
+  }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 17px; color: var(--ink); }
+
+  /* Summary box at top */
+  .summary-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+  }
+  .summary-box p { margin-bottom: 12px; }
+  .summary-box p:last-child { margin-bottom: 0; }
+  .summary-box strong { color: var(--ink); font-weight: 700; }
+
+  /* Why reasons */
+  .reasons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .reason {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .reason .n {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .reason h3 {
+    font-size: 15px;
+    margin: 8px 0 8px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .reason p {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Checklist */
+  .checklist {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-top: 10px;
+  }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li {
+    padding: 7px 0 7px 28px;
+    position: relative;
+    font-size: 14.5px;
+    line-height: 1.5;
+    border-top: 1px dashed var(--line);
+  }
+  .checklist li:first-child { border-top: none; }
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 3px;
+    background: var(--bg);
+  }
+  .end-state {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    border-radius: 6px;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .end-state strong { color: var(--accent); }
+
+  /* Areas (details/summary, same pattern as briefing deepdives) */
+  details.area {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.area[open] { border-color: var(--line-strong); }
+  details.area summary {
+    padding: 16px 22px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 16px;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  details.area summary:hover { background: #f5f5f7; }
+  details.area summary::-webkit-details-marker { display: none; }
+  details.area summary::after {
+    content: "+";
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    transition: transform 0.2s;
+    line-height: 1;
+  }
+  details.area[open] summary::after { content: "−"; }
+  .area-body {
+    padding: 4px 22px 22px;
+    border-top: 1px solid var(--line);
+  }
+  .area-tag {
+    display: inline-block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: var(--accent);
+    margin-right: 10px;
+  }
+
+  /* Area metadata */
+  dl.area-meta {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 6px 14px;
+    margin: 0 0 14px;
+    font-size: 13.5px;
+  }
+  dl.area-meta dt {
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding-top: 2px;
+  }
+  dl.area-meta dd { margin: 0; color: var(--ink); }
+
+  /* Recurring cadences */
+  .cadences {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .cadence {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .cadence h4 {
+    margin-top: 0;
+    color: var(--accent);
+  }
+  .cadence ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+  .cadence ul li { margin-bottom: 4px; }
+
+  /* Tables */
+  table.plan {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13.5px;
+  }
+  table.plan th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  table.plan td {
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    color: var(--ink);
+  }
+  table.plan tr:last-child td { border-bottom: none; }
+  table.plan td.first { font-weight: 600; color: var(--ink); }
+
+  /* Related docs (sheet-refs pattern) */
+  .docs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .doc {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  .doc .doc-name {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+  .doc .doc-desc { color: var(--ink-soft); font-size: 12.5px; }
+
+  /* Back link */
+  .back {
+    display: inline-block;
+    font-size: 12.5px;
+    color: var(--accent);
+    text-decoration: none;
+    margin-bottom: 16px;
+  }
+  .back:hover { text-decoration: underline; }
+
+  .footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+
+  ul.tight { margin: 4px 0 12px; padding-left: 18px; font-size: 14px; }
+  ul.tight li { margin-bottom: 4px; }
+
+  @media (max-width: 780px) {
+    .reasons, .cadences, .docs { grid-template-columns: 1fr; }
+    h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="eyebrow">Briefing for Jake</div>
+  <h1>Domain Authority & Organic Ranking Plan</h1>
+  <p class="subtitle">Six-area push to move oakslab.com up on Clutch, Google, and AI search over the next 6, 12 months.</p>
+</header>
+
+<!-- ===== SUMMARY ===== -->
+<section>
+  <h2>Summary</h2>
+  <div class="summary-box">
+    <p class="lead">Domain authority (DA) is a score from 0 to 100 that SEO tools use to predict how well a website ranks in Google. It's mostly driven by backlinks, the number and quality of other reputable sites that link back to yours. Think of it as the web's way of voting for credibility.</p>
+    <p><strong>It's a long game.</strong> You can't buy your way up. Paid links get penalized by Google, so every meaningful backlink has to be earned through content, relationships, or PR. Each one keeps counting once it exists, which is why DA compounds. But it also means there's no shortcut. Realistic timeline is 6 to 12 months of consistent work before DA shifts enough to translate into visible ranking climbs.</p>
+    <p><strong>DA moves Clutch, Google, and AI search in parallel.</strong> Clutch's ranking algorithm has three main components: Reviews (50%), Market Presence (25%), and Clients & Experience (25%). Domain authority is a direct input into Market Presence. Higher DA means higher Market Presence and a better Clutch position. The same DA also pushes oakslab.com up in Google for ICP-relevant searches ("fintech development partner," "cybersecurity engineering firm," etc.) and increases the likelihood we're cited by AI tools like ChatGPT, Gemini, and Perplexity when buyers ask them for recommendations.</p>
+    <p><strong>The plan covers six areas</strong> that compound into one outcome: earning backlinks from other sites (guest posts, press quotes, directory submissions), producing our own content (Knowledge Hub articles + linkable assets), LinkedIn thought leadership, and strengthening our Clutch profile directly.</p>
+  </div>
+</section>
+
+<!-- ===== WHY ===== -->
+<section>
+  <h2>Why we're doing this</h2>
+  <p>Three business reasons make this the central piece of our Q2, Q4 inbound motion:</p>
+  <div class="reasons">
+    <div class="reason">
+      <div class="n">1</div>
+      <h3>Our ICP discovers partners through Clutch, Google, and AI recommendations</h3>
+      <p>When a fintech CTO needs a partner, they ask their network, they Google "fintech engineering partner," they ask ChatGPT, they open Clutch. If we're not visible in those channels, we lose the opportunity before we know it existed. Fixing this makes us findable to the buyers who are actively looking.</p>
+    </div>
+    <div class="reason">
+      <div class="n">2</div>
+      <h3>Organic compounds where paid doesn't</h3>
+      <p>Every backlink earned, article published, and verified review banked increases our discoverability permanently. Unlike paid ads, the asset keeps working.</p>
+    </div>
+    <div class="reason">
+      <div class="n">3</div>
+      <h3>AI search is the next structural shift in buyer discovery</h3>
+      <p>Buyers already use ChatGPT, Gemini, and Perplexity for vendor research, and it's growing fast. These models cite the same DA and authority signals Google uses. A partner recommended consistently by AI is much harder to displace than one sitting on Google's second page. The stickiness is different. This window takes 6 to 12 months of lead time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WEEK 1 SETUP ===== -->
+<section>
+  <h2>Week 1 setup (April 27, May 1)</h2>
+  <p>One-time setup tasks that have to happen before the recurring motion can start. Budget: ~4, 5 hours across the week.</p>
+  <div class="checklist">
+    <ul>
+      <li>Baseline DA: record current Moz DA and Ahrefs DR scores in the tracking sheet</li>
+      <li>Record current rankings on Clutch (Prague, Czechia, EE, Global) and Google rankings for 5 to 10 ICP keywords</li>
+      <li>Sign up for Connectively (free tier)</li>
+      <li>Sign up for Help a B2B Writer</li>
+      <li>Sign up for Qwoted as a backup source</li>
+      <li>Confirm Jake, Theo, and Sean are receiving the daily digest emails</li>
+      <li>Draft and save a guest-post pitch template (short 4-paragraph format)</li>
+      <li>Compile shortlist of the first 5 guest-post targets (2 fintech, 2 cyber, 1 healthtech or broader)</li>
+      <li>Pair each target with a specific pitch angle</li>
+      <li>Prepare submission assets for directory listings: company description in 50, 150, and 300 word versions, logo files, hero image, case-study summaries, team photo, service overview</li>
+      <li>Compile the list of 10 directories to submit to (priority list in Area 3)</li>
+      <li>Set up a Google Sheet or HubSpot dashboard to track: pitches sent, placements secured, backlinks earned, reviews received, DA score, Clutch positions</li>
+      <li>Align with Josh on review pipeline targets: first 5 clients to ask, cadence, template</li>
+    </ul>
+  </div>
+  <div class="end-state"><strong>End of Week 1 state:</strong> services signed up, pitch template ready, first pitches ready to send, directory submission assets ready, review pipeline named and templated.</div>
+</section>
+
+<!-- ===== SIX AREAS ===== -->
+<section>
+  <h2>The six areas</h2>
+  <p style="color:var(--ink-soft);margin-top:0;">Click any area to expand. Each includes the goal, owner, cadence, and what "done" looks like.</p>
+
+  <details class="area">
+    <summary><span><span class="area-tag">Area 1</span>Earning backlinks via guest posts</span></summary>
+    <div class="area-body">
+      <dl class="area-meta">
+        <dt>Goal</dt><dd>1 to 2 published per month from Month 2 onward</dd>
+        <dt>Owner</dt><dd>Barbora (pitches), Nur (article drafting), Jake or Theo or DMT member (byline and final edit)</dd>
+      </dl>
+
+      <h4>Cadence</h4>
+      <ul class="tight">
+        <li>Week 1: pitch templates and angles ready</li>
+        <li>Week 2: send first 3 pitches</li>
+        <li>Week 3+: send 2 to 3 new pitches per week, follow up non-responders after about 7 days</li>
+        <li>When accepted: 2 to 3 hours article writing, author review and sign-off, final submission</li>
+      </ul>
+
+      <h4>Priority publications</h4>
+      <ul class="tight">
+        <li><strong>Fintech:</strong> Fintech Futures, The Fintech Times, Finextra, Payments Dive, American Banker</li>
+        <li><strong>Cybersecurity:</strong> Dark Reading, SC Media, Help Net Security, CSO Online</li>
+        <li><strong>Healthtech:</strong> Healthcare IT News, HISTalk, MobiHealthNews, Fierce Healthcare</li>
+        <li><strong>Tech / product:</strong> The New Stack, InfoQ, VentureBeat, SaaStr, First Round Review</li>
+      </ul>
+      <p style="color:var(--ink-soft);font-size:13.5px;">Detailed angles per author: see the internal <code>guest-post-targets-and-angles.md</code> doc.</p>
+
+      <h4>What "done" looks like</h4>
+      <ul class="tight">
+        <li>8 to 12 pitches sent in Month 1</li>
+        <li>First acceptance by Week 6 to 8</li>
+        <li>First published piece by Week 10 to 12</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="area">
+    <summary><span><span class="area-tag">Area 2</span>Expert quotes in press articles</span></summary>
+    <div class="area-body">
+      <dl class="area-meta">
+        <dt>Goal</dt><dd>1 to 2 placements per month from Month 2 onward</dd>
+        <dt>Owner</dt><dd>Barbora (signup, digest monitoring)</dd>
+        <dt>Responders</dt><dd>Jake, Theo, Sean</dd>
+      </dl>
+
+      <h4>How it works</h4>
+      <p style="font-size:14px;">Journalists post queries on Connectively, Help a B2B Writer, and Qwoted asking for expert commentary ("writing a piece on X, need a CTO's perspective on Y"). The team scans daily digests, responds to 2 to 3 good matches per week with specific, credible commentary. Published placements earn us backlinks from major publications.</p>
+
+      <h4>Cadence</h4>
+      <ul class="tight">
+        <li>Week 1: signups complete, digests forwarding</li>
+        <li>Week 2+: daily digest scan (15 min by whoever's on monitoring duty), team responses to good queries within 24 hours</li>
+      </ul>
+
+      <h4>Who responds to what</h4>
+      <ul class="tight">
+        <li><strong>Jake:</strong> strategy, product engineering, cross-continent team building, CEO-level takes</li>
+        <li><strong>Theo:</strong> operations, org design, talent, engineering economics</li>
+        <li><strong>Sean:</strong> outbound motion, talent acquisition, hiring market trends</li>
+      </ul>
+
+      <h4>What "done" looks like</h4>
+      <ul class="tight">
+        <li>5 to 8 responses submitted per month across the team</li>
+        <li>First placement secured by Month 2</li>
+        <li>Steady 1 to 2 placements/month from Month 3</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="area">
+    <summary><span><span class="area-tag">Area 3</span>Directory submissions</span></summary>
+    <div class="area-body">
+      <dl class="area-meta">
+        <dt>Goal</dt><dd>10 submissions complete in Weeks 1, 2</dd>
+        <dt>Owner</dt><dd>Barbora</dd>
+      </dl>
+
+      <h4>Priority list (starting set of 10)</h4>
+      <ul class="tight">
+        <li>DesignRush</li>
+        <li>GoodFirms</li>
+        <li>The Manifest (Clutch's sister property)</li>
+        <li>FeaturedCustomers</li>
+        <li>SortList</li>
+        <li>UpCity</li>
+        <li>G2 (agency category)</li>
+        <li>TopDevelopers.co</li>
+        <li>Fintech-specific (FinTech Magazine directory, Everypay for Fintech Companies, or similar)</li>
+        <li>Cyber-specific (Cybersecurity Ventures' Cybersecurity 500 or similar curated list)</li>
+      </ul>
+
+      <h4>Per submission</h4>
+      <ul class="tight">
+        <li>About 30 to 45 min completion time</li>
+        <li>Skip paid-ranking tiers (value is the backlink, not the featured slot)</li>
+        <li>Confirm backlink fires once listing is live</li>
+      </ul>
+
+      <h4>Cadence</h4>
+      <ul class="tight">
+        <li>Week 1: assets prepared, first 5 submitted</li>
+        <li>Week 2: remaining 5 submitted</li>
+        <li>Ongoing: monitor for refresh requests annually, submit to new directories as discovered</li>
+      </ul>
+
+      <h4>What "done" looks like</h4>
+      <ul class="tight">
+        <li>10 verified live directory listings with oakslab.com backlinks by end of Week 2</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="area">
+    <summary><span><span class="area-tag">Area 4</span>Content production, linkable assets + Knowledge Hub</span></summary>
+    <div class="area-body">
+      <h4>Linkable assets</h4>
+      <dl class="area-meta">
+        <dt>Goal</dt><dd>1 to 2 per quarter</dd>
+        <dt>Owner</dt><dd>Nur (drafting, starting after website work wraps), Barbora (strategy), Jake (expert input)</dd>
+      </dl>
+
+      <h4>First candidates to develop</h4>
+      <ul class="tight">
+        <li><strong>State of Fintech Engineering 2026</strong>, survey 40+ fintech CTOs about engineering challenges, compile into a report with benchmarks and quotable stats. Natural citation magnet for fintech publications and analysts.</li>
+        <li><strong>CTO Decision Framework: Build vs. Partner vs. Hire</strong>, structured framework for the core decision every growth-stage CTO faces. Lends itself to excerpting on LinkedIn, guest posts, podcasts.</li>
+        <li><strong>AI Delivery Maturity Model</strong>, a concrete model for assessing how production-ready a company's AI program is. Useful as a self-assessment tool, inherently citable.</li>
+      </ul>
+
+      <h4>Cadence</h4>
+      <ul class="tight">
+        <li>Weeks 4 to 6 (after Nur is free): confirm first asset scope with Jake, start drafting</li>
+        <li>Week 10 to 12: first asset published</li>
+        <li>Month 4+: second asset begins, first one promoted through paid + organic + outreach</li>
+      </ul>
+
+      <h4>Knowledge Hub articles</h4>
+      <dl class="area-meta">
+        <dt>Goal</dt><dd>2 per month, continuing current cadence</dd>
+        <dt>Owner</dt><dd>Barbora (strategy + editing), Josh / Jake / external writers (drafting)</dd>
+        <dt>Current state</dt><dd>15 articles live, steady monthly cadence in place</dd>
+      </dl>
+
+      <h4>Cadence</h4>
+      <ul class="tight">
+        <li>Week 1: confirm topic pipeline for next 3 months</li>
+        <li>Ongoing: 2 new articles published per month, SEO-optimized for priority keywords</li>
+      </ul>
+
+      <h4>What "done" looks like</h4>
+      <ul class="tight">
+        <li>24+ articles published by end of Year 1</li>
+        <li>At least 5 articles ranking in top 20 on Google for target keywords by Month 6</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="area">
+    <summary><span><span class="area-tag">Area 5</span>LinkedIn thought leadership</span></summary>
+    <div class="area-body">
+      <dl class="area-meta">
+        <dt>Goal</dt><dd>Consistent weekly posting from the team, amplifying wins through Thought Leader Ads</dd>
+        <dt>Owner</dt><dd>Barbora (coordination, review), individual posters (creation)</dd>
+      </dl>
+
+      <h4>Current cadence (continues)</h4>
+      <ul class="tight">
+        <li><strong>Jake:</strong> 1x/week (Nur ghostwrites drafts)</li>
+        <li><strong>Sean:</strong> 2 to 3x/week</li>
+        <li><strong>Theo:</strong> 1 to 2x/month</li>
+        <li><strong>Josh:</strong> 1x/week</li>
+        <li><strong>Matej:</strong> ramping to 1x/week</li>
+        <li><strong>Val:</strong> company page, Instagram</li>
+      </ul>
+
+      <p style="font-size:14px;"><strong>Thought Leader Ads:</strong> any Jake post hitting 3%+ engagement gets amplified via paid. Decision made weekly.</p>
+
+      <h4>Cadence</h4>
+      <ul class="tight">
+        <li>Week 1+: continue weekly posting</li>
+        <li>Monthly: engagement review, Thought Leader Ad candidates identified</li>
+        <li>Quarterly: refresh content pillars based on what's resonating</li>
+      </ul>
+
+      <h4>What "done" looks like</h4>
+      <ul class="tight">
+        <li>All team members hitting posting cadence 80% of weeks</li>
+        <li>2 to 3 Thought Leader Ads running concurrently</li>
+        <li>15, 20% follower growth for Jake and Sean over 6 months</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="area">
+    <summary><span><span class="area-tag">Area 6</span>Strengthening the Clutch profile</span></summary>
+    <div class="area-body">
+      <dl class="area-meta">
+        <dt>Goal</dt><dd>6 to 8 OAK'S LAB recognitions added within 2 weeks; steady 2 to 3 new reviews/month from April onward</dd>
+        <dt>Owner</dt><dd>Barbora (profile), Josh (reviews)</dd>
+      </dl>
+
+      <h4>Recognitions to add in Weeks 1, 2</h4>
+      <ul class="tight">
+        <li>DesignRush listing (once live from Area 3)</li>
+        <li>FeaturedCustomers listing (once live)</li>
+        <li>GoodFirms listing (once live)</li>
+        <li>The Manifest listing (once live)</li>
+        <li>Any conference speaking Jake or Theo have done</li>
+        <li>Press features or podcast appearances</li>
+        <li>Industry awards (Clutch awards, Vendorland Top 20, etc.)</li>
+      </ul>
+      <p style="font-size:14px;">Reach 6 to 8 entries that are OAK'S LAB-specific, not client news.</p>
+
+      <h4>Review pipeline</h4>
+      <ul class="tight">
+        <li>Josh owns client outreach</li>
+        <li>Priority: current high-budget vertical clients (fintech, cyber, healthtech) first</li>
+        <li>Template: short, personal email asking for a 10-minute Clutch verified review call</li>
+        <li>Cadence: 5 asks per month, aiming for 2 to 3 completed reviews</li>
+      </ul>
+
+      <h4>Cadence</h4>
+      <ul class="tight">
+        <li>Week 1: compile recognitions list, start adding to profile</li>
+        <li>Week 2: finish recognitions, launch first 5 review asks</li>
+        <li>Ongoing: 5 review asks per month, profile refresh quarterly</li>
+      </ul>
+
+      <h4>What "done" looks like</h4>
+      <ul class="tight">
+        <li>6 to 8 OAK'S LAB recognitions live on profile by end of Week 2</li>
+        <li>2 to 3 new verified reviews per month from May onward</li>
+        <li>Review recency score rising (% within last 6 months)</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<!-- ===== RECURRING CADENCES ===== -->
+<section>
+  <h2>Recurring cadences</h2>
+  <div class="cadences">
+    <div class="cadence">
+      <h4>Weekly (Monday, 30 min)</h4>
+      <ul>
+        <li>Scan Connectively and Help a B2B Writer digests (or confirm team has done it)</li>
+        <li>Review guest post pitch replies, send 2 to 3 new pitches if appropriate</li>
+        <li>Check LinkedIn posting is on track</li>
+        <li>Update tracking sheet with the week's activity</li>
+      </ul>
+    </div>
+    <div class="cadence">
+      <h4>Monthly (first Monday)</h4>
+      <ul>
+        <li>Check DA (Moz, Ahrefs), log the score</li>
+        <li>Check Clutch rankings (Prague, Czechia, EE, Global)</li>
+        <li>Check Google rankings for 5 to 10 priority keywords</li>
+        <li>Tally: pitches sent, placements secured, backlinks earned, reviews received</li>
+        <li>Post monthly summary to #marketing-team</li>
+      </ul>
+    </div>
+    <div class="cadence">
+      <h4>Quarterly (end of quarter)</h4>
+      <ul>
+        <li>Full attribution review: HubSpot leads by source, compare Clutch vs. Google organic vs. direct</li>
+        <li>Competitor DA check (three closest competitors)</li>
+        <li>Priority adjustment: shift effort to what's working</li>
+        <li>Quarterly asset planning: next linkable asset topic, next knowledge hub topics</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRACKING ===== -->
+<section>
+  <h2>Tracking</h2>
+  <p>Maintain in a single Google Sheet or HubSpot dashboard.</p>
+  <table class="plan">
+    <thead>
+      <tr><th>Metric</th><th>Frequency</th><th>Source</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="first">Moz DA</td><td>Monthly</td><td>moz.com</td></tr>
+      <tr><td class="first">Ahrefs DR</td><td>Monthly</td><td>ahrefs.com</td></tr>
+      <tr><td class="first">Clutch rankings (Prague, Czechia, EE, Global)</td><td>Monthly</td><td>Clutch profile</td></tr>
+      <tr><td class="first">Google rankings for priority keywords</td><td>Monthly</td><td>Ahrefs / SEMrush</td></tr>
+      <tr><td class="first">Backlinks earned (total, by source)</td><td>Monthly</td><td>Ahrefs</td></tr>
+      <tr><td class="first">Pitches sent</td><td>Weekly</td><td>Internal log</td></tr>
+      <tr><td class="first">Pitch acceptance rate</td><td>Monthly</td><td>Internal log</td></tr>
+      <tr><td class="first">Placements secured (guest posts + press quotes)</td><td>Monthly</td><td>Internal log</td></tr>
+      <tr><td class="first">Directory listings live</td><td>One-time + refresh</td><td>Internal log</td></tr>
+      <tr><td class="first">Reviews received</td><td>Monthly</td><td>Clutch profile</td></tr>
+      <tr><td class="first">Review recency score</td><td>Monthly</td><td>Clutch profile</td></tr>
+      <tr><td class="first">LinkedIn follower growth</td><td>Monthly</td><td>LinkedIn</td></tr>
+      <tr><td class="first">LinkedIn engagement per post</td><td>Weekly</td><td>LinkedIn</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section>
+  <h2>Expected timeline of visible results</h2>
+  <table class="plan">
+    <thead>
+      <tr><th style="width:100px;">Month</th><th>What should be visible</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="first">1</td><td>All setup complete. First pitches sent. First directory listings live. First recognitions added to Clutch. First review asks out.</td></tr>
+      <tr><td class="first">2</td><td>First press-quote placements. 2 to 3 new Clutch reviews. First guest post accepted. DA baseline fully logged.</td></tr>
+      <tr><td class="first">3</td><td>First 1 to 2 guest posts published. Early backlink profile strengthening.</td></tr>
+      <tr><td class="first">4, 6</td><td>DA begins to measurably shift. Google rankings moving for secondary keywords. 6 to 10 guest posts total. 10+ reviews total.</td></tr>
+      <tr><td class="first">6, 9</td><td>Visible Clutch ranking shift past EE #13. Stronger Google presence for ICP keywords. AI search citations beginning to appear for oakslab.com.</td></tr>
+      <tr><td class="first">9, 12</td><td>Top-5 EE on Clutch achievable. Top-5 Google for several ICP searches. Established authority position via AI search.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===== SIGN-OFF ===== -->
+<section>
+  <h2>Who needs to say yes to what</h2>
+  <table class="plan">
+    <thead>
+      <tr><th>Item</th><th>Needs sign-off from</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="first">Connectively / Help a B2B Writer subscriptions</td><td>No cost, just start</td></tr>
+      <tr><td class="first">Directory listing assets (description, portfolio)</td><td>Barbora owns</td></tr>
+      <tr><td class="first">Guest post angles</td><td>Barbora + author (Jake or Theo) agree</td></tr>
+      <tr><td class="first">Published guest posts</td><td>Author final approval</td></tr>
+      <tr><td class="first">Linkable asset topics</td><td>Jake alignment (strategic)</td></tr>
+      <tr><td class="first">Review outreach (specific client asks)</td><td>Josh relationship-dependent</td></tr>
+      <tr><td class="first">Thought Leader Ad budget per post</td><td>Barbora, within existing paid budget</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===== RISKS ===== -->
+<section>
+  <h2>Risks and mitigations</h2>
+  <table class="plan">
+    <thead>
+      <tr><th>Risk</th><th>Mitigation</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="first">Team bandwidth for press-query responses is zero</td><td>Lower cadence to 1 response/week, or hire someone to scan and draft responses for Jake or Theo to review</td></tr>
+      <tr><td class="first">Guest posts don't get accepted</td><td>Pitch smaller publications first to build a track record, use that to break into bigger ones</td></tr>
+      <tr><td class="first">Reviews are slow to come in</td><td>Prioritize relationship-rich clients, Josh frontloads the asks</td></tr>
+      <tr><td class="first">DA doesn't move despite work</td><td>Likely due to missing technical SEO. Run a Lighthouse audit in Month 3 to catch this</td></tr>
+      <tr><td class="first">Content output slows</td><td>Nur bandwidth gated by website work. Plan a Month 4 start for linkable assets, not Month 1</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="footer">
+  Prepared by Barbora. Related internal docs: <code>strategy/clutch/clutch-organic-ranking-plan.md</code> (original strategic plan), <code>strategy/clutch/clutch-profile-audit-2026-03-18.md</code> (profile audit findings), <code>strategy/clutch/guest-post-targets-and-angles.md</code> (detailed publication shortlist + pitch angles), <code>strategy/clutch/clutch-industry-recognitions-list.md</code> (recognitions to add).
+</div>
+
+</div>
+</body>
+</html>
